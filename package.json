@@ -18,7 +18,7 @@
 		"build": "vite build && vite build --config vite.main.config.ts && vite build --config vite.preload.config.ts",
 		"typecheck": "tsc",
 		"test": "vitest run",
-		"test:app": "node test/app/smoke.mjs",
+		"test:app": "node --test test/app/app.test.mjs",
 		"pack": "npm run build && electron-builder --publish never"
 	},
 	"devDependencies": {

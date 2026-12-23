@@ -16,7 +16,7 @@ export function countPerClass(classification: Classification, theme: Theme): Bin
 		if (bin) bin.count++;
 	}
 	if (theme !== 'Saldi') return positive;
-	const negative = createBins(negativeLabels, options.negativeColors);
+	const negative = createBins(negativeLabels, options.negativeColors.toReversed());
 	for (const value of negativeValues) {
 		const bin = negative.find(({ bounds: [lower, upper] }, index) => value >= lower && (value < upper || (index === negative.length - 1 && value === upper)));
 		if (bin) bin.count++;

@@ -58,6 +58,11 @@ describe('histogram', () => {
 		expect(bins).toHaveLength(10);
 		expect(bins.reduce((sum, bin) => sum + bin.count, 0)).toBe(59);
 	});
+	test('colours are the same as in the legend', () => {
+		const classification = classify([-90, -50, -10, 10, 50, 90], 3, 'equidistant');
+		const bins = countPerClass(classification, 'Saldi');
+		expect(bins.map((bin) => bin.color)).toEqual([-90, -50, -10, 10, 50, 90].map((value) => classification.getColor(value)));
+	});
 	test('only positive classes for Von', () => {
 		expect(countPerClass(classify([10, 20, 30, 40], 2, 'equidistant'), 'Von')).toMatchObject([{ bounds: [10, 25], count: 2 }, { bounds: [25, 40], count: 2 }]);
 	});

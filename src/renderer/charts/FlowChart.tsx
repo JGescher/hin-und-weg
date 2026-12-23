@@ -72,6 +72,7 @@ export default function FlowChart({ drawing: Drawing, orders = ['alphabetical', 
 							{hasValueOption && <div className="option"><Check label={t('charts.values')} checked={showValues} onChange={setShowValues} /></div>}
 						</div>
 						<div className="p-col-4">
+							<div className="option">{t('charts.sort')}</div>
 							<RadioGroup className="option" options={orderOptions} value={order} onChange={setOrder} />
 						</div>
 					</div>

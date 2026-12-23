@@ -1,0 +1,31 @@
+appId: online.hin-und-weg.app
+productName: hin-und-weg
+directories:
+  output: release
+  buildResources: assets
+# all libraries are part of the bundles in dist
+files:
+  - dist/**
+  - assets/huw-logo_32.png
+  - package.json
+  - '!node_modules/**'
+# beside the application, on macOS inside of the bundle
+extraFiles:
+  - from: distdata
+    to: Beispieldaten
+  - from: offline
+    to: offline
+  - LICENSE.md
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+# The application is not signed. Users get a zip file as before, there is nothing to install.
+win:
+  target: zip
+  icon: assets/huw-logo.ico
+mac:
+  target: zip
+  icon: assets/hinundweg_logo_2_32.icns
+  category: public.app-category.education
+  identity: null
+linux:
+  target: zip
+  icon: assets/hinundweg_logo_2_32.icns
