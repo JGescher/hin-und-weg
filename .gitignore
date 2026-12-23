@@ -1,2 +1,4 @@
 .DS_Store
-ERR-*.csv
+ERR-*.csvnode_modules
+dist
+release

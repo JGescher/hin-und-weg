@@ -329,6 +329,7 @@ class ImportView extends React.Component<IImportProps, IImportState>
 		if (filestatus.getStatus() == "running")
 		{
 			const valueMatrix = tabledata.getTabledataBy([3, tabledata.getRowCount()], [1, tabledata.getColumnCount()]);
+			const rows = [];
 			for (let row = 0; row < valueMatrix.getRowCount(); row++)
 			{
 				for (let column = 0; column < valueMatrix.getColumnCount(); column++)
@@ -337,9 +338,10 @@ class ImportView extends React.Component<IImportProps, IImportState>
 					const nach = columnNames[column];
 					const von = rowNames[row];
 					const jahr = `${year}`;
-					this.props.db(`INSERT INTO matrices ('${nach}','${von}','${jahr}', ${isNaN(wert) ? null : wert}, null, null);`);
+					rows.push({ Nach: nach, Von: von, Jahr: jahr, Wert: wert, RateVon: Number.NaN, RateNach: Number.NaN });
 				}
 			}
+			this.props.db('INSERT INTO matrices SELECT * FROM ?', [rows]);
 			filestatus.success(t('importView.fileLoaded'));
 			this.props.addYear(year);
 		}
@@ -379,10 +381,16 @@ class ImportView extends React.Component<IImportProps, IImportState>
 		Log.debug("recalculateWanderungsrate");
 		const results: any[] = this.props.db(`SELECT Area, Jahr, Wert FROM population;`);
 		Log.debug("results", results);
-		for (const popdata of results)
+		const population = new Map<string, number>();
+		for (const row of results) population.set(row.Area + '|' + row.Jahr, row.Wert);
+		const rate = (value: number, inhabitants: number) => Math.round(value * 1000 / inhabitants * 1000) / 1000;
+		const matrices: any[] = (this.props.db as any).databases.hin_und_weg.tables.matrices.data;
+		for (const row of matrices)
 		{
-			this.props.db(`UPDATE matrices SET RateVon = ROUND(Wert * 1000 / ${popdata.Wert}, 3) WHERE Von = '${popdata.Area}' AND Jahr = '${popdata.Jahr}'`);
-			this.props.db(`UPDATE matrices SET RateNach = ROUND(Wert * 1000 / ${popdata.Wert}, 3) WHERE Nach = '${popdata.Area}' AND Jahr = '${popdata.Jahr}'`);
+			const from = population.get(row.Von + '|' + row.Jahr);
+			const to = population.get(row.Nach + '|' + row.Jahr);
+			if (from !== undefined) row.RateVon = rate(row.Wert, from);
+			if (to !== undefined) row.RateNach = rate(row.Wert, to);
 		}
 	}
 

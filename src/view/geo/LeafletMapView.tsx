@@ -65,7 +65,8 @@ export default class LeafletMapView extends Component<ILeafletMapViewProps, Leaf
 		this.ArrowToLayer = this.ArrowToLayer.bind(this);
 		this.classification = this.props.basedata.getClassification();
 		this.extentMap = this.extentMap.bind(this);
-		this.addArrowsEvents = this.addArrowsEvents.bind(this);
+		this.showArrowLabel = this.showArrowLabel.bind(this);
+		this.hideArrowLabels = this.hideArrowLabels.bind(this);
 		this.mapRef = createRef();
 		// console.log('CONSTRUCTOR LEAFLETMAPVIEW');
 	}
@@ -128,8 +129,6 @@ export default class LeafletMapView extends Component<ILeafletMapViewProps, Leaf
 			if (this.props.showMap) geomap = this.getMapLayer();
 			if (this.props.offlineMap.file.length) offlinemap = this.getOfflineMap();
 
-			if(this.mapRef && this.mapRef.current)
-				this.addArrowsEvents();
 
 		}
 		LeafletMapView.odd = !LeafletMapView.odd;
@@ -197,97 +196,39 @@ export default class LeafletMapView extends Component<ILeafletMapViewProps, Leaf
 		this.SwoopyArrows = [];
 	}
 
-	public addArrowsEvents() {
-
-		document.addEventListener("mouseover", (event) => {
-
-			if(!this.mapRef || !this.mapRef.current)return;
-
-			const map = this.mapRef.current.leafletElement;
-			let geoDataJson: FeatureCollection<Geometry, GeoJsonProperties>;
-
-
-			//@ts-ignore
-			if(!event.target.matches('.swoopyarrow__path')) return;
-
-			//@ts-ignore
-			const arrowpathID = event.target.id;
-			const pattern = new RegExp(/\d+/);
-			const id = arrowpathID.match(pattern);
-			let color = "#007ad9";
-			let textcolor = "#000000";
-			let lat = 0;
-			let lng = 0;
-			let indexCurrentArrow = 0;
-
-			console.log("ID:", id);
-
-			for(let i = 0; i < this.SwoopyArrows.length; i++){
-				console.log(this.SwoopyArrows[i]);
-				if("swoopyarrow__path"+this.SwoopyArrows[i].idarrow == id.input ){
-					indexCurrentArrow = i;
-				}
-			}
-
-			if(this.SwoopyArrows[indexCurrentArrow].color){
-			// console.log("color:",this.SwoopyArrows[id].color);
-			// console.log("SwoopyArrows ID:",this.SwoopyArrows[id]);
-
-			color = this.SwoopyArrows[indexCurrentArrow].color;
-			textcolor = this.SwoopyArrows[indexCurrentArrow].textcolor;
-			lat = this.SwoopyArrows[indexCurrentArrow].lat;
-			lng = this.SwoopyArrows[indexCurrentArrow].lng}
-
-			// console.log("name:", name);
-
-			map.eachLayer((layer: any) => {
-
-
-/*			if(layer.options.pane == "SwoopyPopUpCenter"){
-				layer.bindTooltip(`${this.SwoopyArrows[id].label} \n ${this.SwoopyArrows[id].value}`, {
-					permanent: true,
-					opacity: 0.7,
-					className: 'district-label-arrow',
-					id: 'tooltip-arrow',
-					direction: 'center',
-					backgroundcolor: "blue",
-					color: color,
-				})
-				.openTooltip({ lat: lat, lng: lng });
-				}
-				*/
-			let hoverbox = Array.from(document.getElementsByClassName('popup-label-arrow'+this.SwoopyArrows[indexCurrentArrow].label) as HTMLCollectionOf<HTMLElement>)
-
-			// console.log("hoverbox:",hoverbox.length);
-
-			let i = 0;
-			for(i = 0; i < hoverbox.length; i++){
-				hoverbox[i].style.backgroundColor = color;
-				hoverbox[i].style.color = textcolor;
-				hoverbox[i].style.display = "block";
-			}
-			}
-
-
-
-			);
-
-		});
-
-		document.addEventListener("mouseout", (event) => {
-			//@ts-ignore
-			if(!event.target.matches('.swoopyarrow__path')) return;
-			let hoverbox = Array.from(document.getElementsByClassName('popup-label-arrow'+name) as HTMLCollectionOf<HTMLElement>)
-
-			let i = 0;
-			for(i = 0; i < hoverbox.length; i++){
-				hoverbox[i].style.display = "none";
-			}
-
-		});
-
+	public componentDidMount() {
+		document.addEventListener("mouseover", this.showArrowLabel);
+		document.addEventListener("mouseout", this.hideArrowLabels);
 	}
 
+	public componentWillUnmount() {
+		document.removeEventListener("mouseover", this.showArrowLabel);
+		document.removeEventListener("mouseout", this.hideArrowLabels);
+	}
+
+	private showArrowLabel(event: MouseEvent) {
+		const target = event.target as Element;
+		if (!target.matches || !target.matches('.swoopyarrow__path')) return;
+		const arrow = this.SwoopyArrows.find((item) => "swoopyarrow__path" + item.idarrow === target.id);
+		if (!arrow) return;
+		for (const label of this.getArrowLabels(arrow.label)) {
+			label.style.backgroundColor = arrow.color;
+			label.style.color = arrow.textcolor;
+			label.style.display = "block";
+		}
+	}
+
+	private hideArrowLabels(event: MouseEvent) {
+		const target = event.target as Element;
+		if (!target.matches || !target.matches('.swoopyarrow__path')) return;
+		for (const arrow of this.SwoopyArrows) {
+			for (const label of this.getArrowLabels(arrow.label)) label.style.display = "none";
+		}
+	}
+
+	private getArrowLabels(name: string): HTMLElement[] {
+		return Array.from(document.getElementsByClassName('popup-label-arrow' + name)) as HTMLElement[];
+	}
 
 	public updateArrowHead() {
 		const arrowHeadSVG = document.querySelector('#arrowHead path');

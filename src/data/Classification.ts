@@ -373,7 +373,8 @@ export default class Classification {
 		if (stats == null) return 1;
 		let number = stats.pop();
 		let distinct_number = positive ? this.distinct_positives : this.distinct_negatives;
-		return Math.round(Math.sqrt(distinct_number));
+		// there are colour schemes for up to nine classes only
+		return Math.min(9, Math.round(Math.sqrt(distinct_number)));
 	}
 
 	public getMinValue(): number {
