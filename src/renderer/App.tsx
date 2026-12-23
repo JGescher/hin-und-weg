@@ -9,7 +9,6 @@ import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { initReactI18next } from 'react-i18next';
 import { I18N_OPTIONS } from '../shared/translations';
-import { ARROW_HEAD_ID } from './map/Arrows';
 import { changeProject, openProjectFile, toProjectFile } from './state/project';
 import { startupInfo } from './state/settings';
 import './start.css';
@@ -40,34 +39,28 @@ function App() {
 		return () => removeListeners.forEach((remove) => remove());
 	}, []);
 	return (
-		<>
-			<ArrowHead />
-			<div ref={ref}>
-				<Panel className="app">
-					<Dashboard />
-				</Panel>
-			</div>
-		</>
-	);
-}
-
-/** Used by the arrows on the map */
-function ArrowHead() {
-	return (
-		<svg width={0} height={0} style={{ position: 'absolute' }}>
-			<marker id={ARROW_HEAD_ID} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-				<path d="M 0 0 L 10 5 L 0 10 z" fill="#FF0000" />
-			</marker>
-		</svg>
+		<div ref={ref}>
+			<Panel className="app">
+				<Dashboard />
+			</Panel>
+		</div>
 	);
 }
 
 async function exportImage(element: HTMLElement, format: 'png' | 'jpeg') {
-	const canvas = await html2canvas(element, { useCORS: true, logging: false });
+	const canvas = await html2canvas(element, { useCORS: true, logging: false, onclone: replaceTransforms });
 	const now = new Date();
 	const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 	const link = document.createElement('a');
 	link.href = canvas.toDataURL(`image/${format}`);
 	link.download = `hin&weg-${startupInfo.version}-${date}.${format === 'png' ? 'png' : 'jpg'}`;
 	link.click();
+}
+
+/** html2canvas would shift the layers of the map twice, as their transformation is also part of the drawing itself. */
+function replaceTransforms(clone: Document) {
+	for (const svg of clone.querySelectorAll<SVGSVGElement>('.leaflet-pane > svg')) {
+		const { e, f } = new DOMMatrix(svg.style.transform);
+		Object.assign(svg.style, { transform: 'none', left: `${e}px`, top: `${f}px` });
+	}
 }

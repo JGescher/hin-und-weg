@@ -12,7 +12,7 @@ import { useFormat } from '../useFormat';
 /** How far the arrows are bent in relation to their length */
 const CURVATURE = 0.75;
 const CURVE_POINTS = 32;
-export const ARROW_HEAD_ID = 'arrow-head';
+const ARROW_HEAD_ID = 'arrow-head';
 
 interface ArrowsProps {
 	geodata: Geodata;
@@ -46,7 +46,7 @@ export default function Arrows({ geodata, nameField, selected, threshold }: Arro
 				opacity: 1,
 				smoothFactor: 0,
 			}).addTo(layer);
-			if (isOutgoing) arrow.getElement()?.setAttribute('marker-end', `url(#${ARROW_HEAD_ID})`);
+			if (isOutgoing) addArrowHead(arrow.getElement() as SVGPathElement);
 			const label = document.createElement('span');
 			label.textContent = `${partner} ¦ ${format(item.Wert)}`;
 			label.style.backgroundColor = color;
@@ -70,4 +70,17 @@ function createCurve(map: L.Map, from: L.LatLngExpression, to: L.LatLngExpressio
 		const point = start.multiplyBy((1 - t) ** 2).add(control.multiplyBy(2 * t * (1 - t))).add(end.multiplyBy(t ** 2));
 		return map.unproject(point);
 	});
+}
+
+/** The marker has to be in the same SVG as the arrow, otherwise it would be missing in exported images. */
+function addArrowHead(path: SVGPathElement) {
+	const svg = path.ownerSVGElement!;
+	if (!svg.querySelector('marker')) {
+		svg.insertAdjacentHTML('afterbegin', `
+			<marker id="${ARROW_HEAD_ID}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+				<path d="M 0 0 L 10 5 L 0 10 z" fill="#FF0000" />
+			</marker>
+		`);
+	}
+	path.setAttribute('marker-end', `url(#${ARROW_HEAD_ID})`);
 }

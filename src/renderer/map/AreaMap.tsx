@@ -54,6 +54,7 @@ export default function AreaMap({ offlineMap, opacity, threshold }: AreaMapProps
 			</Pane>
 			{view.mapLabels === '2' && selected && <Arrows geodata={geodata} nameField={nameField} selected={selected} threshold={threshold} />}
 			<HomeButton geodata={geodata} />
+			<FitToSize geodata={geodata} />
 		</MapContainer>
 	);
 }
@@ -135,4 +136,19 @@ function OfflineMapLayer({ map }: { map: OfflineMap }) {
 function HomeButton({ geodata }: { geodata: Geodata }) {
 	const map = useMap();
 	return <Button className="home-button" raised icon="pi pi-home" onClick={() => map.fitBounds(geodata.getBounds())} />;
+}
+
+/** Another layout changes the width of the map, which Leaflet does not notice by itself. */
+function FitToSize({ geodata }: { geodata: Geodata }) {
+	const map = useMap();
+	useEffect(() => {
+		const observer = new ResizeObserver(() => {
+			if (map.getContainer().clientWidth === map.getSize().x) return;
+			map.invalidateSize({ animate: false });
+			map.fitBounds(geodata.getBounds(), { animate: false });
+		});
+		observer.observe(map.getContainer());
+		return () => observer.disconnect();
+	}, [map, geodata]);
+	return null;
 }

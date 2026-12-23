@@ -18,7 +18,7 @@ export interface ShapeFileContents {
 }
 
 /** Corners in Web Mercator coordinates (EPSG:3857): lower left and upper right */
-export type MercatorBounds = [[number, number], [number, number]];
+type MercatorBounds = [[number, number], [number, number]];
 
 export interface OfflineMap {
 	label: string;

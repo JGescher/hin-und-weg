@@ -35,7 +35,6 @@
 		"rowsGeodata1": "Number of lines (",
 		"rowsGeodata2": ") does not correspond to the geospatial data (",
 		"unknownTimeUnit": "Unknown time unit for movement data: ",
-		"unknownTableData": "Unknown type of table data: ",
 		"metadaten": {
 			"missing": "Metadata is missing",
 			"noType": "Metadata field 'type' expected",
@@ -60,16 +59,12 @@
 		"loading2": "is loading"
 	},
 	"messages": "Remove notifications",
-	"tableView": {
-		"emptyMessage": "No data available."
-	},
 	"viewSwitcher": {
 		"fileImport": "File Import",
 		"selectVisOrFunc": "Select Visualisation or Function:",
 		"map": "Map",
 		"table": "Table",
 		"timeline": "Timeline",
-		"diagram": "Diagram",
 		"barChart": "Bar Chart",
 		"sankey": "Sankey Diagram",
 		"chord": "Chord Diagram",
@@ -156,7 +151,6 @@
 		"scaleAndColors": "Scale and Color Scheme",
 		"scaleAndColorsPositive": "positive Scale and Color Scheme",
 		"scaleAndColorsNegative": "negative Scale and Color Scheme",
-		"arrowsColor": "Arrows Color",
 		"class": " class",
 		"classes": " classes",
 		"classifications": {

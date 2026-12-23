@@ -35,7 +35,6 @@
 		"rowsGeodata1": "Zeilenzahl (",
 		"rowsGeodata2": ") entspricht nicht den Geodaten (",
 		"unknownTimeUnit": "Unbekannte Zeiteinheit für bewegungsdaten: ",
-		"unknownTableData": "Unbekannter Typ von Tabellendaten: ",
 		"metadaten": {
 			"missing": "Metadaten fehlen",
 			"noType": "Metadatenfeld 'type' erwartet",
@@ -60,16 +59,12 @@
 		"loading2": "wird geladen"
 	},
 	"messages": "Benachrichtigungen entfernen",
-	"tableView": {
-		"emptyMessage": "Keine Daten vorhanden."
-	},
 	"viewSwitcher": {
 		"fileImport": "Datei-Import",
 		"selectVisOrFunc": "Visualisierung oder Funktion wählen:",
 		"map": "Karte",
 		"table": "Tabelle",
 		"timeline": "Zeitreihen",
-		"diagram": "Diagramm",
 		"barChart": "Balkendiagramm",
 		"sankey": "Sankey-Diagramm",
 		"chord": "Chord-Diagramm",
@@ -156,7 +151,6 @@
 		"scaleAndColors": "Skala und Farbschema",
 		"scaleAndColorsPositive": "positive Skala und Farbschema",
 		"scaleAndColorsNegative": "negative Skala und Farbschema",
-		"arrowsColor": "Pfeilfarbe",
 		"class": " Klasse",
 		"classes": " Klassen",
 		"classifications": {

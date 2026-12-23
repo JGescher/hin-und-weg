@@ -21,7 +21,7 @@ export type SavedSettings = { [Section in SettingsSection]?: Partial<Settings[Se
 const USER_SCHEME = ['cc8844', 'bb8855', 'aa8866', '998877', '888888', '778899', '6688aa', '5588bb', '4488cc'];
 export const USER_COLOR_SCHEMES = ['scheme1', 'scheme2', 'scheme3', 'scheme4', 'scheme5', 'scheme6'];
 
-export const DEFAULT_SETTINGS: Settings = {
+const DEFAULT_SETTINGS: Settings = {
 	global: { style: 'rhea' },
 	map: { offlinePath: '', offlineConfigFile: 'offlineMaps.txt', legendPlacement: 'bottom' },
 	'user-color-schemes': Object.fromEntries(USER_COLOR_SCHEMES.map((name) => [name, USER_SCHEME])),
