@@ -1,2 +1,5 @@
 .DS_Store
 ERR-*.csv
+node_modules
+dist
+release

@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Test the application
+        if: runner.os != 'Linux'
+        run: npm run test:app
+      - name: Test the application
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run test:app
+      - run: npm run pack
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hin-und-weg-${{ runner.os }}
+          # on macOS the sample data are hidden inside of the application
+          path: |
+            release/*.zip
+            ${{ runner.os == 'macOS' && 'distdata' || '' }}
+          # the content is already compressed
+          compression-level: 0
+          if-no-files-found: error
