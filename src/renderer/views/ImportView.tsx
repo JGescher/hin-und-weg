@@ -33,7 +33,7 @@ export default function ImportView() {
 				<Panel header={t('importView.tableData')}>
 					<div className="p-grid">
 						<div className="p-col-12">
-							<FileInput label={t('importView.addTableData')} accept=".csv" onSelect={importTableFiles} />
+							<FileInput label={t('importView.addTableData')} accept=".csv" multiple onSelect={importTableFiles} />
 						</div>
 						{tableFiles.map((file, index) => <TableStatus key={index} {...file} />)}
 					</div>
@@ -48,9 +48,9 @@ function ShapeFile() {
 	const [loading, setLoading] = useState<string | null>(null);
 	const hasGeodata = useProject((state) => state.geodata !== null);
 	const shapeFileName = useProject((state) => state.shapeFileName);
-	const load = async (files: File[]) => {
-		setLoading(files[0]?.name);
-		await importShapeFile(files);
+	const load = async ([file]: File[]) => {
+		setLoading(file.name);
+		await importShapeFile(file);
 		setLoading(null);
 	};
 	if (hasGeodata) return <div className="p-col-12 status-success">{t('importView.shp')} {shapeFileName} {t('importView.shpLoaded')}</div>;

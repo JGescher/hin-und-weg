@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { USER_COLOR_SCHEMES } from '../../shared/settings';
 import type { Settings } from '../../shared/settings';
 import ColorInput from '../controls/ColorInput';
+import FileInput from '../controls/FileInput';
 import Select from '../controls/Select';
 import { loadOfflineMaps, useOfflineMaps } from '../state/offlineMaps';
 import { changeSettings, useSettings } from '../state/settings';
@@ -41,8 +42,7 @@ function MapSettings() {
 	const { folder, maps, missingFiles } = useOfflineMaps();
 	useEffect(() => void loadOfflineMaps(), []);
 
-	const selectConfigFile = async (file: File | undefined) => {
-		if (!file) return;
+	const selectConfigFile = async ([file]: File[]) => {
 		await changeSettings('map', { offlinePath: window.hinUndWeg.getPath(file).slice(0, -file.name.length), offlineConfigFile: file.name });
 		await loadOfflineMaps();
 	};
@@ -55,11 +55,7 @@ function MapSettings() {
 			<h1>{t('settings.map')}</h1>
 			<LabeledRow label={t('settings.offlineFolder')}>
 				<span className="folder">{folder}</span>
-				<label className="folder-button">
-					<i className="pi pi-folder-open" />
-					{t('settings.changeFolder')}
-					<input type="file" accept=".txt" hidden onChange={(event) => selectConfigFile(event.target.files?.[0])} />
-				</label>
+				<FileInput icon="pi-folder-open" label={t('settings.changeFolder')} accept=".txt" onSelect={selectConfigFile} />
 			</LabeledRow>
 			<p>{t('settings.offlineImported1')} {maps.length} {t('settings.offlineImported2')}</p>
 			{missingFiles.length > 0 && (

@@ -41,6 +41,7 @@
 		"html2canvas": "^1.4.1",
 		"i18next": "^27.2.16",
 		"leaflet": "^1.9.4",
+		"playwright-core": "^1.66.1",
 		"primeflex": "^2.0.0",
 		"primeicons": "^7.0.0",
 		"primereact": "^10.9.9",

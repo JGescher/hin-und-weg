@@ -33,8 +33,10 @@ function createWindow() {
 
 app.on('window-all-closed', () => app.quit());
 
-await i18n.init(I18N_OPTIONS);
-await app.whenReady();
-registerIpcHandlers();
-createWindow();
-log('debug', 'Started hin&weg application');
+// Electron only gets ready after this module has been evaluated, so it must not wait here.
+app.whenReady().then(async () => {
+	await i18n.init(I18N_OPTIONS);
+	registerIpcHandlers();
+	createWindow();
+	log('debug', 'Started hin&weg application');
+});

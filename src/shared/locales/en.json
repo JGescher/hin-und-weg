@@ -10,7 +10,6 @@
 		"addTableData": "Add table data...",
 		"shp": "✓ Shapefile ",
 		"shpLoaded": " is successfully loaded...",
-		"shpError": "Only one shapefile can be loaded!",
 		"file": "The file ",
 		"notShp": " does not look like a shape file.",
 		"shp2": "↺ Shapefile ",

@@ -41,39 +41,41 @@ export default function MapView() {
 	const legend = <div className="p-col-12"><Legend showArrows={view.mapLabels === '2'} /></div>;
 	return (
 		<div className="p-grid p-component">
-			<Section title={t('geodataView.controlElements')}>
-				<div className="p-grid noprint">
-					<div className="p-col">
-						<strong>{t('geodataView.mapInfo')}</strong>
-						<RadioGroup className="option" options={labelOptions} value={view.mapLabels} onChange={(mapLabels) => change({ mapLabels })} />
-						<div className="option">
-							{t('geodataView.transparency')}
-							<Slider className="transparency" value={opacity} onChange={(event) => setOpacity(event.value as number)} />
-						</div>
-					</div>
-					<div className="p-col">
-						<strong>{t('geodataView.backgroundMap')}</strong>
-						<div className="option">
-							<Check label={t('geodataView.onlineMap')} checked={view.showOnlineMap} onChange={(showOnlineMap) => change({ showOnlineMap })} />
-						</div>
-						<Select
-							style={{}} value={offlineMap?.fileName ?? null} options={mapOptions} placeholder={t('geodataView.offlineMap')} disabled={offlineMaps.length === 0}
-							onChange={(fileName) => setOfflineMap(offlineMaps.find((map) => map.fileName === fileName) ?? null)}
-						/>
-					</div>
-					{view.mapLabels === '2' && (
-						<div className="p-col-12">
-							<hr />
-							<div className="p-grid p-align-center">
-								<p className="p-col-4 option">{t('geodataView.arrowsFilter1')} {threshold / sliderFactor}{t('geodataView.arrowsFilter2')}</p>
-								<div className="p-col-8">
-									<Slider value={threshold} max={sliderFactor * classification.getMaxAbsoluteValue()} onChange={(event) => setThreshold(event.value as number)} />
-								</div>
+			<div className="p-col-12 noprint">
+				<Section title={t('geodataView.controlElements')}>
+					<div className="p-grid">
+						<div className="p-col">
+							<strong>{t('geodataView.mapInfo')}</strong>
+							<RadioGroup className="option" options={labelOptions} value={view.mapLabels} onChange={(mapLabels) => change({ mapLabels })} />
+							<div className="option">
+								{t('geodataView.transparency')}
+								<Slider className="transparency" value={opacity} onChange={(event) => setOpacity(event.value as number)} />
 							</div>
 						</div>
-					)}
-				</div>
-			</Section>
+						<div className="p-col">
+							<strong>{t('geodataView.backgroundMap')}</strong>
+							<div className="option">
+								<Check label={t('geodataView.onlineMap')} checked={view.showOnlineMap} onChange={(showOnlineMap) => change({ showOnlineMap })} />
+							</div>
+							<Select
+								style={{}} value={offlineMap?.fileName ?? null} options={mapOptions} placeholder={t('geodataView.offlineMap')} disabled={offlineMaps.length === 0}
+								onChange={(fileName) => setOfflineMap(offlineMaps.find((map) => map.fileName === fileName) ?? null)}
+							/>
+						</div>
+						{view.mapLabels === '2' && (
+							<div className="p-col-12">
+								<hr />
+								<div className="p-grid p-align-center">
+									<p className="p-col-4 option">{t('geodataView.arrowsFilter1')} {threshold / sliderFactor}{t('geodataView.arrowsFilter2')}</p>
+									<div className="p-col-8">
+										<Slider value={threshold} max={sliderFactor * classification.getMaxAbsoluteValue()} onChange={(event) => setThreshold(event.value as number)} />
+									</div>
+								</div>
+							</div>
+						)}
+					</div>
+				</Section>
+			</div>
 			{legendPlacement === 'top' && legend}
 			<div className="p-col-12">
 				<AreaMap offlineMap={offlineMap} opacity={opacity / 100} threshold={threshold / sliderFactor} />

@@ -10,8 +10,8 @@ import { getNameMargin } from './names';
 import { BORDER_COLOR, BottomAxis, Svg, ZERO_LINE_COLOR } from './Svg';
 
 const MARGIN = { top: 20, right: 15, bottom: 30 };
-/** Space for the values beside the bars */
-const VALUE_WIDTH = 32;
+/** Width of a digit of the values beside the bars */
+const DIGIT_WIDTH = 8.5;
 
 export default function BarView() {
 	return <FlowChart drawing={Bars} />;
@@ -29,7 +29,8 @@ function Bars({ items, width }: FlowDrawingProps) {
 
 	const known = items.map((item) => item.Wert).filter((value) => !Number.isNaN(value));
 	const isBalance = view.theme === 'Saldi';
-	const x = scaleLinear().domain([Math.min(0, ...known), Math.max(0, ...known)]).range([isBalance ? VALUE_WIDTH : 0, innerWidth - VALUE_WIDTH]);
+	const valueWidth = Math.max(0, ...items.map((item) => format(item.Wert).length)) * DIGIT_WIDTH;
+	const x = scaleLinear().domain([Math.min(0, ...known), Math.max(0, ...known)]).range([isBalance ? valueWidth : 0, innerWidth - valueWidth]);
 	if (isBalance) x.nice();
 	const y = scaleBand().domain(names).range([0, innerHeight]).padding(0.1);
 	if (isBalance) y.rangeRound([0, innerHeight]);

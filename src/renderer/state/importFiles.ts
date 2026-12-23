@@ -8,9 +8,7 @@ import type { TableFile } from './project';
 
 const t = (key: string) => i18n.t(key);
 
-export async function importShapeFile(files: File[]) {
-	if (files.length !== 1) return addMessage(t('importView.shpError'), 'error');
-	const [file] = files;
+export async function importShapeFile(file: File) {
 	if (!file.name.endsWith('.shp')) return addMessage(t('importView.file') + file.name + t('importView.notShp'), 'error');
 	try {
 		const geodata = await Geodata.read(await window.hinUndWeg.readShapeFile(file));

@@ -53,6 +53,12 @@ body {
 	font-style: italic;
 }
 
+.file-input {
+	display: inline-flex;
+	gap: 0.5em;
+	cursor: pointer;
+}
+
 /* Messages */
 
 .message-notice,
@@ -82,7 +88,7 @@ body {
 	background-color: #ffffaa;
 }
 
-.status-running {
+.status-progress {
 	color: #9e810c;
 }
 
@@ -215,17 +221,6 @@ body {
 	display: flex;
 	align-items: center;
 	gap: 1em;
-}
-
-.folder-button {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5em;
-	padding: 6px;
-	border-radius: 4px;
-	background-color: #007ad9;
-	color: white;
-	cursor: pointer;
 }
 
 /* Map */

@@ -10,7 +10,6 @@
 		"addTableData": "Tabellendaten hinzufügen...",
 		"shp": "✓ Shape Datei ",
 		"shpLoaded": " wurde erfolgreich geladen...",
-		"shpError": "Es kann nur eine Shape-Datei geladen werden!",
 		"file": "Die Datei ",
 		"notShp": " sieht nicht wie eine Shape-Datei aus.",
 		"shp2": "↺ Shape-Datei ",

@@ -1,18 +1,27 @@
-import { FileUpload } from 'primereact/fileupload';
-import { useRef } from 'react';
-
 interface FileInputProps {
 	label: string;
+	/** Extension like .csv */
 	accept: string;
+	icon?: string;
+	multiple?: boolean;
 	onSelect: (files: File[]) => void;
 }
 
-export default function FileInput({ label, accept, onSelect }: FileInputProps) {
-	const ref = useRef<FileUpload>(null);
-	const select = (files: File[]) => {
-		// the button should not show the selected file but be ready for the next one
-		ref.current?.clear();
-		onSelect(files);
-	};
-	return <FileUpload ref={ref} mode="basic" chooseLabel={label} multiple accept={accept} onSelect={(event) => select([...event.files])} />;
+/** Button that opens the file dialog of the operating system */
+export default function FileInput({ label, accept, icon = 'pi-plus', multiple = false, onSelect }: FileInputProps) {
+	return (
+		<label className="p-button p-component file-input">
+			<i className={`pi ${icon}`} />
+			{label}
+			<input
+				type="file" accept={accept} multiple={multiple} hidden
+				onChange={({ target }) => {
+					const files = [...(target.files ?? [])];
+					// otherwise the same file could not be selected again
+					target.value = '';
+					if (files.length > 0) onSelect(files);
+				}}
+			/>
+		</label>
+	);
 }
